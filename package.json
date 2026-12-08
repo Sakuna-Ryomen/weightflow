@@ -1,0 +1,43 @@
+{
+  "name": "weightflow",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline Windows desktop invoice processing and product weight calculator",
+  "author": "WeightFlow",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 node electron/launch.js",
+    "electron:dev": "concurrently -k \"npm:dev:vite\" \"npm:dev:electron\"",
+    "dev": "npm run electron:dev",
+    "build": "vite build",
+    "build:dir": "npm run build && electron-builder --win --dir",
+    "build:win": "npm run build && electron-builder --win",
+    "build:appx": "npm run build && electron-builder --win appx",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "node scripts/run-tests.cjs"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "lucide-react": "^1.87.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0",
+    "wait-on": "^8.0.3"
+  }
+}

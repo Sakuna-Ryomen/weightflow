@@ -1,0 +1,34 @@
+appId: com.weightflow.desktop
+productName: WeightFlow
+npmRebuild: false
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - electron/**
+  - "!electron/launch.js"
+  - build/icon.ico
+  - package.json
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+appx:
+  displayName: WeightFlow
+  applicationId: WeightFlow.Desktop
+  identityName: AviBuilds.WeightFlow
+  publisher: CN=8BC274CA-2970-4D83-880B-7D4550425D14
+  publisherDisplayName: AviBuilds
+  backgroundColor: "#2563EB"

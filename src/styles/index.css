@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --wf-bg-primary: #FAFAF9;
+  --wf-bg-card: #FFFFFF;
+  --wf-text-primary: #171717;
+  --wf-text-secondary: #64748B;
+  --wf-bg-sidebar: #F1F5F9;
+  --wf-bg-hover: #E2E8F0;
+  --wf-border: #E2E8F0;
+  --wf-blue: #2563EB;
+  --wf-blue-hover: #1D4ED8;
+  --wf-blue-bg: #EFF6FF;
+  --wf-danger: #DC2626;
+  --wf-danger-hover: #B91C1C;
+  --wf-danger-bg: #FEF2F2;
+  --wf-success: #15803D;
+  --wf-success-bg: #F0FDF4;
+}
+
+.dark {
+  color-scheme: dark;
+  --wf-bg-primary: #0F1115;
+  --wf-bg-card: #171A21;
+  --wf-text-primary: #F1F5F9;
+  --wf-text-secondary: #94A3B8;
+  --wf-bg-sidebar: #13161C;
+  --wf-bg-hover: #222733;
+  --wf-border: #262B36;
+  --wf-blue: #3B82F6;
+  --wf-blue-hover: #2563EB;
+  --wf-blue-bg: rgba(59, 130, 246, 0.16);
+  --wf-danger: #EF4444;
+  --wf-danger-hover: #DC2626;
+  --wf-danger-bg: rgba(239, 68, 68, 0.14);
+  --wf-success: #22C55E;
+  --wf-success-bg: rgba(34, 197, 94, 0.16);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--wf-text-primary);
+    background-color: var(--wf-bg-primary);
+  }
+}
