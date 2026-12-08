@@ -1,12 +1,13 @@
 /**
- * Round a calculated weight cleanly to 4 decimal places to avoid IEEE-754 float artifacts
- * (e.g. 3 * 0.3 => 0.9 instead of 0.8999999999999999).
+ * Round a calculated weight cleanly to 2 decimal places to avoid IEEE-754 float artifacts
+ * (e.g. 3 * 0.3 => 0.9 instead of 0.8999999999999999, 48 / 72 * 8 => 5.33).
  */
 export function roundWeight(value) {
   if (typeof value !== 'number' || !Number.isFinite(value)) {
     throw new Error('Weight value must be a finite number.')
   }
-  const rounded = Math.round(value * 10000) / 10000
+  const offset = value >= 0 ? 1e-9 : -1e-9
+  const rounded = Math.round(value * 100 + offset) / 100
   return rounded === 0 ? 0 : rounded
 }
 
@@ -85,7 +86,7 @@ export function calculateProductLine({ product, invoiceQuantity, extractedName }
   )
 
   const requiredBoxes = Math.ceil(validQuantity / validProduct.qty)
-  const totalWeight = roundWeight(requiredBoxes * validProduct.weight)
+  const totalWeight = roundWeight((validQuantity / validProduct.qty) * validProduct.weight)
   const normalizedExtractedName =
     typeof extractedName === 'string' && extractedName.trim()
       ? extractedName.trim()

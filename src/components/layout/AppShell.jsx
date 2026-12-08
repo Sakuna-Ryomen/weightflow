@@ -9,9 +9,9 @@ export function AppShell({
   children,
 }) {
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[var(--wf-bg-primary)] text-[var(--wf-text-primary)]">
+    <div className="relative flex h-full w-full overflow-hidden bg-[var(--wf-bg-primary)] text-[var(--wf-text-primary)]">
       {sidebar}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <header className="flex h-13 shrink-0 items-center justify-between border-b border-[var(--wf-border)] bg-[var(--wf-bg-card)] px-4">
           <div className="flex min-w-0 items-center gap-2.5">
             {sidebarCollapsed ? (
@@ -31,7 +31,7 @@ export function AppShell({
           </div>
           {headerRight ? <div className="flex items-center gap-2">{headerRight}</div> : null}
         </header>
-        <main className="min-h-0 flex-1 overflow-hidden">{children}</main>
+        <main className="relative min-h-0 flex-1 overflow-hidden">{children}</main>
       </div>
     </div>
   )

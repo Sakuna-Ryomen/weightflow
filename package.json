@@ -1,7 +1,7 @@
 {
   "name": "weightflow",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Offline Windows desktop invoice processing and product weight calculator",
   "author": "WeightFlow",
   "type": "module",

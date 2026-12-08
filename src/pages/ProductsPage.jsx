@@ -480,7 +480,7 @@ export function ProductsPage() {
                           <tr className="border-b border-[var(--wf-border)] bg-[var(--wf-bg-sidebar)] text-[11px] font-semibold uppercase tracking-wide text-[var(--wf-text-secondary)]">
                             <th className="px-4 py-2">Invoice Alias</th>
                             <th className="px-4 py-2">Mapped Product</th>
-                            <th className="w-[56px] px-4 py-2 text-right">
+                            <th className="relative w-[56px] px-4 py-2 text-right">
                               <span className="sr-only">Delete</span>
                             </th>
                           </tr>

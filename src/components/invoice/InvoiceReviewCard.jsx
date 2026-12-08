@@ -203,7 +203,7 @@ export function InvoiceReviewCard({
                 <th className="min-w-[220px] px-2 py-2">Saved Product</th>
                 <th className="w-[96px] px-2 py-2 text-right whitespace-nowrap">Weight / Box</th>
                 <th className="w-[88px] px-2 py-2 text-right whitespace-nowrap">Qty / Box</th>
-                <th className="w-[40px] py-2 pl-2 text-right">
+                <th className="relative w-[40px] py-2 pl-2 text-right">
                   <span className="sr-only">Remove</span>
                 </th>
               </tr>

@@ -8,7 +8,8 @@ function roundWeight(value) {
   if (typeof value !== 'number' || !Number.isFinite(value)) {
     throw new Error('Weight value must be a finite number.')
   }
-  const rounded = Math.round(value * 10000) / 10000
+  const offset = value >= 0 ? 1e-9 : -1e-9
+  const rounded = Math.round(value * 100 + offset) / 100
   return rounded === 0 ? 0 : rounded
 }
 
@@ -155,9 +156,9 @@ function validateAndNormalizeItems(items) {
       `Box weight for "${productName}" must be a positive number.`,
     )
 
-    // Recompute authoritative box count and rounded total weight on the backend.
+    // Recompute authoritative whole box count (ceiling) and proportional weight (kg) on the backend.
     const requiredBoxes = Math.ceil(invoiceQty / boxQty)
-    const totalWeight = roundWeight(requiredBoxes * boxWeight)
+    const totalWeight = roundWeight((invoiceQty / boxQty) * boxWeight)
 
     return {
       product_id: productId,
@@ -187,7 +188,13 @@ function saveCalculationSnapshot(payload) {
   )
   validatePositiveInteger(payload.total_pieces, 'Total pieces must be a positive integer.')
   validatePositiveInteger(payload.total_boxes, 'Total boxes must be a positive integer.')
-  validatePositiveFiniteNumber(payload.total_weight, 'Total weight must be a positive number.')
+  if (
+    typeof payload.total_weight !== 'number' ||
+    !Number.isFinite(payload.total_weight) ||
+    payload.total_weight < 0
+  ) {
+    throw new Error('Total weight must be a non-negative number.')
+  }
 
   const normalizedItems = validateAndNormalizeItems(payload.items)
   const assistantContent =

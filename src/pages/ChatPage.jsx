@@ -27,7 +27,7 @@ export function ChatPage({
 
   const [inputText, setInputText] = useState('')
   const [selectedFile, setSelectedFile] = useState(null)
-  const messagesEndRef = useRef(null)
+  const scrollContainerRef = useRef(null)
   const { showToast } = useToast()
 
   const messages = conversation?.messages || []
@@ -37,7 +37,13 @@ export function ChatPage({
 
   useEffect(() => {
     if (!loadingMessages && (messages.length > 0 || showReviewCard || processingInvoice)) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+      const container = scrollContainerRef.current
+      if (container) {
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: 'smooth',
+        })
+      }
     }
   }, [conversation?.id, messages.length, loadingMessages, showReviewCard, processingInvoice])
 
@@ -63,9 +69,9 @@ export function ChatPage({
     sending || processingInvoice || loadingMessages || !hasConversationsBridge
 
   return (
-    <div className="flex h-full flex-col bg-[var(--wf-bg-primary)]">
+    <div className="flex h-full min-h-0 flex-col bg-[var(--wf-bg-primary)]">
       {/* Message Area */}
-      <div className="flex-1 overflow-y-auto px-6 py-6">
+      <div ref={scrollContainerRef} className="relative min-h-0 flex-1 overflow-y-auto px-6 py-6">
         {!hasConversationsBridge ? (
           <div className="mx-auto flex h-full max-w-2xl items-center justify-center">
             <div className="w-full rounded-lg border border-[var(--wf-border)] bg-[var(--wf-bg-card)] p-5">
@@ -120,7 +126,6 @@ export function ChatPage({
                 submitting={confirmingReview}
               />
             ) : null}
-            <div ref={messagesEndRef} />
           </div>
         )}
       </div>

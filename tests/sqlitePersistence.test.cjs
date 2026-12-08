@@ -366,6 +366,37 @@ test('saveCalculationSnapshot attaches to message, remains immutable after produ
   })
 })
 
+test('saveCalculationSnapshot recomputes proportional partial-box weights to 2 decimal places', async () => {
+  await withTempWorkspace(async () => {
+    const prod = createProduct({ product_name: 'Mancode Face Wash 100ml', weight: 8, qty: 72 })
+    const conv = createConversation()
+
+    const saved = saveCalculationSnapshot({
+      conversation_id: conv.id,
+      invoice_filename: 'Partial-Box-Invoice.pdf',
+      total_pieces: 48,
+      total_boxes: 1,
+      total_weight: 5.33,
+      items: [
+        {
+          product_id: prod.id,
+          product_name: prod.product_name,
+          extracted_name: 'Mancode Face Wash 100 ml',
+          invoice_qty: 48,
+          box_qty: 72,
+          box_weight: 8,
+        },
+      ],
+    })
+
+    assert.equal(saved.calculation.total_pieces, 48)
+    assert.equal(saved.calculation.total_boxes, 1)
+    assert.equal(saved.calculation.total_weight, 5.33)
+    assert.equal(saved.calculation.items[0].required_boxes, 1)
+    assert.equal(saved.calculation.items[0].total_weight, 5.33)
+  })
+})
+
 test('saveInvoiceAttachment validates %PDF header, .pdf extension, and temp directory containment', async () => {
   await withTempWorkspace(async ({ tmpDir }) => {
     const validPdfBytes = Buffer.from('%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF\n', 'ascii')

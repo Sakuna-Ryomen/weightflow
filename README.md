@@ -4,7 +4,7 @@
   <p><strong>Offline Windows Desktop Invoice Processing &amp; Shipment Weight Calculator</strong></p>
   <p>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Version-1.0.0-2563EB.svg" alt="Version 1.0.0" />
+    <img src="https://img.shields.io/badge/Version-1.0.1-2563EB.svg" alt="Version 1.0.1" />
     <img src="https://img.shields.io/badge/Platform-Windows%20x64-0078D6.svg" alt="Windows x64" />
     <img src="https://img.shields.io/badge/Mode-100%25%20Offline-16A34A.svg" alt="100% Offline" />
   </p>
@@ -47,7 +47,7 @@ For every confirmed invoice line item:
 
 ```text
 required_boxes = Math.ceil(invoice_qty / box_qty)
-total_weight   = roundWeight(required_boxes * box_weight)   // rounded to 4 decimal places
+total_weight   = roundWeight((invoice_qty / box_qty) * box_weight)   // proportional weight, 2 decimal places
 ```
 
 Grand totals aggregate total pieces, total boxes, and total shipment weight (`kg`) deterministically across all line items in both the renderer and the Electron main-process snapshot service.
